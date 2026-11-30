@@ -12,7 +12,7 @@ int _sqrt_recursion(int n)
 		return (-1);
 	if (n == 0 || n == 1)
 		return (n);
-	return(_sqrt_helper(n, 0));
+	return (_sqrt_helper(n, 0));
 }
 /**
  * _sqrt_helper - finds the natural square root by trial
@@ -28,5 +28,5 @@ int _sqrt_helper(int n, int guess)
 
 	if (guess * guess > n)
 		return (-1);
-	return(_sqrt_helper(n, guess + 1));
+	return (_sqrt_helper(n, guess + 1));
 }
