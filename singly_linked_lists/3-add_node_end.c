@@ -1,7 +1,7 @@
 #include "lists.h"
 
 /**
- * add_node - adds a new node at the end of a list_t list
+ * add_node_end - adds a new node at the end of a list_t list
  * @head: double pointer to the head of the list.
  *        We receive the ADDRESS of the caller's head pointer so we can
  *        update it. `head` itself is a local copy (a list_t **); writing
