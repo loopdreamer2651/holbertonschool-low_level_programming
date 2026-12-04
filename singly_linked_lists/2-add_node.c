@@ -1,11 +1,27 @@
 #include "lists.h"
 #include <stdlib.h>
+#include <string.h>
 
+/**
+ * add_node - adds a new node at the beginning of a list_t list
+ * @head: double pointer to the head of the list.
+ *        We receive the ADDRESS of the caller's head pointer so we can
+ *        update it. `head` itself is a local copy (a list_t **); writing
+ *        `*head = newNode` modifies the caller's `list_t *` variable.
+ *        Writing `head = newNode` would only reassign the local param
+ *        and be lost on return — that was the bug.
+ * @str: string to store in the new node (must be duplicated; caller keeps
+ *       ownership of their buffer)
+ *
+ * Return: address of the new node, or NULL on failure
+ */
 list_t *add_node(list_t **head, const char *str)
 {
 	list_t *newNode;
+	unsigned int len;
 
 	newNode = malloc(sizeof(list_t));
+	len = 0;
 
 	if (newNode == NULL)
 		return (NULL);
@@ -13,14 +29,22 @@ list_t *add_node(list_t **head, const char *str)
 	if (str != NULL)
 	{
 		newNode->str = strdup(str);
-		if (newNode-> str == NULL)
+		if (newNode->str == NULL)
 		{
-			free(newNode);
-			return (NULL);
+		free(newNode);
+		return (NULL);
 		}
-		newNode->next = *head;
-
-		head = newNode;
+		while (str[len] != '\0')
+			len++;
 	}
+	else
+	{
+		newNode->str = NULL;
+	}
+
+	newNode->len = len;
+	newNode->next = *head;
+	*head = newNode;
+
 	return (newNode);
 }
