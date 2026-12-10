@@ -1,10 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <fcntl.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-
+#include "main.h"
 #define BUFFER_SIZE 1024
 
 /**
@@ -42,15 +36,12 @@ int main(int argc, char **argv)
 		dprintf(STDERR_FILENO, "Usage: cp file_from file_to\n");
 		exit(97);
 	}
-
-	/* Open source file for reading */
 	fd_from = open(argv[1], O_RDONLY);
 	if (fd_from == -1)
 	{
 		dprintf(STDERR_FILENO, "Error: Can't read from file %s\n", argv[1]);
 		exit(98);
 	}
-
 	/* Open/create destination file: truncate if exists, rw-rw-r-- perms */
 	fd_to = open(argv[2], O_CREAT | O_WRONLY | O_TRUNC, 0664);
 	if (fd_to == -1)
@@ -59,8 +50,6 @@ int main(int argc, char **argv)
 		close_fd(fd_from);
 		exit(99);
 	}
-
-	/* Copy loop */
 	while ((n_read = read(fd_from, buffer, BUFFER_SIZE)) > 0)
 	{
 		n_written = write(fd_to, buffer, n_read);
@@ -72,8 +61,6 @@ int main(int argc, char **argv)
 			exit(99);
 		}
 	}
-
-	/* Check for read error */
 	if (n_read == -1)
 	{
 		dprintf(STDERR_FILENO, "Error: Can't read from file %s\n", argv[1]);
@@ -81,8 +68,6 @@ int main(int argc, char **argv)
 		close_fd(fd_to);
 		exit(98);
 	}
-
-	/* Close both file descriptors */
 	close_fd(fd_from);
 	close_fd(fd_to);
 
