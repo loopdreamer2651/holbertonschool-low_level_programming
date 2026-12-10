@@ -1,8 +1,8 @@
 #include "lists.h"
 /**
  * get_dnodeint_at_index - gets the node which matches the index
- * @head - pointer to the head of the list
- * @index - the index of the wanted node
+ * @head: pointer to the head of the list
+ * @index: the index of the wanted node
  *
  * Return - node of type dlistint_t
 */
