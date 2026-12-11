@@ -1,7 +1,7 @@
 #include "lists.h"
 
 /**
- * delete_dnodeint_at_index - delete the node at a given index of a dlistint_t list
+ * delete_dnodeint_at_index - delete node at given index of a dlistint_t list
  * @head: double pointer to the head of the list
  * @index: index of the node to be deleted, starting from 0
  *
