@@ -44,20 +44,26 @@ int store_add(store_t *st, session_t *s)
 	node_t *n, *cur;
 
 	if (st == NULL || s == NULL || s->id == NULL)
-		return (0);
+		return (0);          /* ← do NOT destroy here: args invalid */
 
 	cur = st->head;
 	while (cur != NULL)
 	{
 		if (cur->sess != NULL && cur->sess->id != NULL
 		    && strcmp(cur->sess->id, s->id) == 0)
+		{
+			session_destroy(s);
 			return (0);
+		}
 		cur = cur->next;
 	}
 
 	n = node_create(s);
 	if (n == NULL)
+	{
+		session_destroy(s);
 		return (0);
+	}
 
 	n->next = st->head;
 	st->head = n;
