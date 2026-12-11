@@ -18,13 +18,13 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 	tmp = *head;
 	/* Case 1: Deleting the first node (index 0) */
 	if (index == 0)
-        {
+	{
 		*head = tmp->next;
 		if (*head != NULL)
 		(*head)->prev = NULL;
 		free(tmp);
 		return (1);
-        }
+	}
 
 	/* Walk tmp directly to the node at 'index' */
 	while (tmp != NULL && count < index)
@@ -35,7 +35,7 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 
 	/* If index is out of bounds */
 	if (tmp == NULL)
-	  	return (-1);
+		return (-1);
 
 	/* Rewire the previous node to skip tmp */
 	tmp->prev->next = tmp->next;
